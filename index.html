@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f6f3" />
+  <meta name="description" content="Crie orçamentos bonitos e compartilhe em imagem." />
+  <title>Orça — Orçamentos simples, bem apresentados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Orça início"><span class="brand-mark">o<span>+</span></span><span>orça<span class="brand-dot">.</span></span></a>
+    <div class="topbar-note"><span class="status-dot"></span> Seu orçamento, pronto para compartilhar</div>
+    <button class="top-export" id="export-top"><span>↓</span> Exportar imagem</button>
+  </header>
+
+  <main class="workspace">
+    <section class="editor" aria-label="Editor de orçamento">
+      <div class="intro">
+        <div class="eyebrow"><span>✳</span> APRESENTE SEU TRABALHO</div>
+        <h1>Um bom orçamento<br />abre <em>boas conversas.</em></h1>
+        <p>Preencha os detalhes e deixe a apresentação por nossa conta.</p>
+      </div>
+
+      <div class="form-section business-section">
+        <div class="section-heading"><span class="step">01</span><div><h2>Sua empresa</h2><p>Quem está enviando esta proposta?</p></div></div>
+        <div class="business-fields">
+          <label class="logo-upload" for="logo-input" id="logo-drop"><input id="logo-input" type="file" accept="image/*" hidden /><span class="logo-placeholder" id="logo-placeholder"><b>↥</b><small>Adicionar<br />logo</small></span><img id="logo-preview" alt="Prévia da logo" hidden /></label>
+          <div class="field-stack">
+            <label class="field"><span>Nome da empresa</span><input id="company" value="Ateliê Aurora" maxlength="45" placeholder="Ex.: Studio Criativo" /></label>
+            <label class="field"><span>Contato ou Instagram <i>opcional</i></span><input id="contact" value="@atelieaurora" maxlength="50" placeholder="Ex.: (11) 99999-9999" /></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section client-section">
+        <div class="section-heading"><span class="step">02</span><div><h2>Para quem?</h2><p>Um toque pessoal faz diferença.</p></div></div>
+        <div class="field-grid">
+          <label class="field"><span>Nome do cliente</span><input id="client" value="Marina Costa" maxlength="45" placeholder="Nome ou empresa" /></label>
+          <label class="field"><span>Número do orçamento</span><input id="quote-number" value="ORC-024" maxlength="24" placeholder="Ex.: ORC-001" /></label>
+        </div>
+      </div>
+
+      <div class="form-section items-section">
+        <div class="section-heading items-heading"><span class="step">03</span><div><h2>O que vamos fazer?</h2><p>Descreva os produtos ou serviços.</p></div></div>
+        <div id="items-editor" class="items-editor"></div>
+        <button class="add-item" id="add-item"><span>＋</span> Adicionar item</button>
+      </div>
+
+      <div class="form-section details-section">
+        <div class="section-heading"><span class="step">04</span><div><h2>Mais detalhes</h2><p>Um prazo, uma observação…</p></div></div>
+        <div class="field-grid">
+          <label class="field"><span>Validade da proposta</span><input id="validity" value="15 dias" maxlength="30" placeholder="Ex.: 10 dias" /></label>
+          <label class="field"><span>Forma de pagamento <i>opcional</i></span><input id="payment" value="50% de entrada · restante na entrega" maxlength="70" placeholder="Ex.: Pix, cartão…" /></label>
+        </div>
+        <label class="field note-field"><span>Observação <i>opcional</i></span><textarea id="note" rows="2" maxlength="140" placeholder="Alguma informação importante para o cliente?"></textarea></label>
+      </div>
+      <div class="editor-footer"><span>Feito para valorizar o seu trabalho <span>♥</span></span><span>ORÇA · 2026</span></div>
+    </section>
+
+    <aside class="preview-area" aria-label="Prévia do orçamento">
+      <div class="preview-header"><div><span class="preview-label">PRÉVIA DO ORÇAMENTO</span><span class="live-indicator"><i></i> Ao vivo</span></div><button id="export-mobile" class="mobile-export">↓ PNG</button></div>
+      <article class="quote-card" id="quote-card">
+        <div class="card-top-accent"></div>
+        <div class="quote-card-inner">
+          <div class="quote-brand-row"><div class="quote-brand"><div class="quote-logo" id="quote-logo"><span>✳</span></div><div><h3 id="preview-company">Ateliê Aurora</h3><p id="preview-contact">@atelieaurora</p></div></div><div class="quote-meta"><span>ORÇAMENTO</span><b id="preview-number">ORC-024</b></div></div>
+          <div class="card-rule"></div>
+          <div class="quote-greeting"><div><span class="small-label">PREPARADO ESPECIALMENTE PARA</span><h2 id="preview-client">Marina Costa</h2></div><div class="date-stamp"><span>EMITIDO EM</span><b id="preview-date"></b></div></div>
+          <div class="quote-table"><div class="table-head"><span>DESCRIÇÃO</span><span>QTD.</span><span>VALOR</span></div><div id="preview-items"></div></div>
+          <div class="quote-total"><div><span>Investimento total</span><small id="preview-item-count">1 item</small></div><strong id="preview-total">R$ 480,00</strong></div>
+          <div class="quote-details"><div><span class="detail-icon">◷</span><div><small>PROPOSTA VÁLIDA POR</small><b id="preview-validity">15 dias</b></div></div><div id="preview-payment-wrap"><span class="detail-icon">↗</span><div><small>FORMA DE PAGAMENTO</small><b id="preview-payment">50% de entrada · restante na entrega</b></div></div></div>
+          <div class="quote-note" id="preview-note-wrap" hidden><span>✳</span><p id="preview-note"></p></div>
+          <div class="quote-thanks"><span>Vai ser um prazer fazer parte desse projeto.</span><span>Com carinho, <b id="preview-signature">Ateliê Aurora</b></span></div>
+          <div class="card-bottom"><span id="preview-footer-contact">@atelieaurora</span><span>Obrigada por escolher o feito com cuidado <b>✳</b></span></div>
+        </div>
+      </article>
+      <div class="preview-hint"><span>✳</span> Pronto para mandar no WhatsApp ou Instagram.</div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
